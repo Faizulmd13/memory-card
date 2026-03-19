@@ -10,7 +10,7 @@ import Changli from "./assets/img/resonators/Changli_Card.webp";
 import Chisa from "./assets/img/resonators/Chisa_Card.webp";
 import Galbrena from "./assets/img/resonators/Galbrena_Card.webp";
 import Jinhsi from "./assets/img/resonators/Jinhsi_Card.webp";
-import Luno from "./assets/img/resonators/Luno_Card.webp";
+import Luno from "./assets/img/resonators/Iuno_Card.webp";
 import Lynae from "./assets/img/resonators/Lynae_Card.webp";
 import Mornye from "./assets/img/resonators/Mornye_Card.webp";
 import Phrolova from "./assets/img/resonators/Phrolova_Card.webp";
