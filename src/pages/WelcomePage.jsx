@@ -9,7 +9,7 @@ const WelcomePage = ({ onStart }) => {
         <ul>
             <li>4 cards will be displayed.</li>
             <li>Every turn, the cards will flip and <strong>"one"</strong> resonator will be replaced.</li>
-            <li>Your goal: Click the <strong>"new</strong> resonator that wasn't there before!</li>
+            <li>Your goal: Click the <strong>"new"</strong> resonator that wasn't there before!</li>
             <li>Clicking a resonator from the previous set ends the game.</li>
         </ul>
         <button className="start-btn" onClick={onStart}>Start</button>
