@@ -14,7 +14,7 @@ function App() {
         <GamePage onQuit={() => setView("welcome")} />
       )}
     </div>
-  )
+  );
 }
 
 export default App;
