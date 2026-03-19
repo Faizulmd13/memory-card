@@ -42,10 +42,10 @@ const GamePage = ({ onQuit }) => {
   if (isGameOver) {
     return (
       <div className="game-over-screen">
-        <h1>Simulation Terminated</h1>
+        <h1>You Lose!</h1>
         <p>Your Score: {score}</p>
         <p>Best Score: {highScore}</p>
-        <button onClick={resetGame}>Try Again</button>
+        <button onClick={resetGame}>Restart</button>
         <button onClick={onQuit}>Main Menu</button>
       </div>
     );
