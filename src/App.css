@@ -1,24 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700&display=swap");
 
 :root {
-  /* Elemental & Accent Palette */
   --holographic-teal: #5ffffb;
   --amber-gold: #f9d55b;
   --havoc-purple: #9d31ff;
   --fusion-crimson: #ff4d4d;
-
-  /* Core Neutrals */
   --obsidian-black: #0d0e12;
   --matte-charcoal: #1a1c24;
   --bone-white: #e0e0e0;
   --slate-grey: #2d303a;
-
-  /* UI Transparencies */
   --panel-bg: rgba(13, 14, 18, 0.9);
   --glass-border: rgba(95, 255, 251, 0.2);
 }
 
-/* 1. Global Reset & Base */
 body {
   margin: 0;
   padding: 0;
@@ -36,14 +30,19 @@ body {
 
 .app-container {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
   min-height: 100vh;
-  padding: 20px;
+  padding: 40px 20px;
   box-sizing: border-box;
 }
 
-/* 2. Typography */
+.rules-card, 
+.game-over-container {
+  margin: auto 0;
+}
+
 h1 {
   color: var(--bone-white);
   text-transform: uppercase;
@@ -51,6 +50,7 @@ h1 {
   line-height: 1.2;
   margin-bottom: 2rem;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(95, 255, 251, 0.2);
+  text-align: center;
 }
 
 h2 {
@@ -61,7 +61,6 @@ h2 {
   opacity: 0.9;
 }
 
-/* 3. Panels & Containers */
 .rules-card,
 .game-over-screen {
   background: var(--panel-bg);
@@ -74,7 +73,6 @@ h2 {
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(95, 255, 251, 0.05);
 }
 
-/* 4. Navigation & Header */
 .header {
   display: flex;
   justify-content: space-between;
@@ -82,8 +80,10 @@ h2 {
   background: rgba(26, 28, 36, 0.8);
   padding: 15px 40px;
   border-bottom: 2px solid var(--holographic-teal);
-  margin-bottom: 50px;
-  border-radius: 0 0 4px 4px;
+  margin-bottom: 40px;
+  border-radius: 4px;
+  width: 90%;
+  max-width: 1000px;
 }
 
 .scores p {
@@ -93,47 +93,103 @@ h2 {
   letter-spacing: 1px;
 }
 
-/* 5. Game Mechanics: Card Grid */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--holographic-teal);
+  padding: 5px 20px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  min-width: 150px;
+  transition: 0.3s;
+}
+
+.timer-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--holographic-teal);
+  letter-spacing: 1px;
+}
+
+.timer-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--bone-white);
+}
+
+.timer-container.critical {
+  border-color: var(--fusion-crimson);
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+  animation: pulse-red 1s infinite;
+}
+
+.timer-container.critical .timer-label,
+.timer-container.critical .timer-value {
+  color: var(--fusion-crimson);
+}
+
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, 210px);
   gap: 30px;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1200px;
+  justify-content: center;
+  margin: 0 auto;
 }
 
-.card-placeholder {
-  background: var(--matte-charcoal);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 6px;
-  border-radius: 4px;
+.card-container {
+  width: 210px;
+  height: 390px;
+  perspective: 1000px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.card-placeholder:hover {
-  transform: translateY(-12px);
-  border-color: var(--holographic-teal);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(95, 255, 251, 0.3);
-}
-
-.card-placeholder img {
+.card-inner {
+  position: relative;
   width: 100%;
-  border-radius: 2px;
-  filter: grayscale(20%) brightness(0.9);
-  transition: filter 0.3s;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
 }
 
-.card-placeholder:hover img {
-  filter: grayscale(0%) brightness(1.1);
+.card-container.flipped .card-inner {
+  transform: rotateY(180deg);
 }
 
-/* 6. Action Elements: Buttons */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--holographic-teal);
+  background: var(--matte-charcoal);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-front img, .card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--obsidian-black);
+  display: block;
+}
+
+.card-back {
+  background: var(--obsidian-black);
+  transform: rotateY(180deg);
+}
+
 .start-btn,
 .retry-btn,
 .quit-btn,
 .header button {
-  background: transparent;
+  background: transparent !important;
   font-family: "Exo 2", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
@@ -141,44 +197,45 @@ h2 {
   cursor: pointer;
   transition: all 0.3s ease;
   border-radius: 2px;
+  padding: 12px 30px;
+  display: inline-block;
 }
 
-/* Primary Action Buttons */
 .start-btn,
 .retry-btn {
-  border: 1px solid var(--amber-gold);
-  color: var(--amber-gold);
-  padding: 12px 45px;
+  border: 1px solid var(--amber-gold) !important;
+  color: var(--amber-gold) !important;
   margin-top: 20px;
 }
 
 .start-btn:hover,
 .retry-btn:hover {
-  background: var(--amber-gold);
-  color: var(--obsidian-black);
+  background: var(--amber-gold) !important;
+  color: var(--obsidian-black) !important;
   box-shadow: 0 0 25px rgba(249, 213, 91, 0.4);
 }
 
-/* Secondary/Muted Action Buttons */
 .quit-btn,
 .header button {
-  border: 1px solid var(--slate-grey);
-  color: var(--bone-white);
-  padding: 8px 25px;
+  border: 1px solid var(--slate-grey) !important;
+  color: var(--bone-white) !important;
 }
 
 .quit-btn {
   margin-top: 20px;
-  padding: 12px 30px; /* Consistency with start-btn height */
+}
+
+.header button {
+  padding: 8px 25px;
 }
 
 .quit-btn:hover,
 .header button:hover {
-  background: rgba(45, 48, 58, 0.4);
-  border-color: var(--bone-white);
+  background: rgba(45, 48, 58, 0.4) !important;
+  border-color: var(--bone-white) !important;
+  color: var(--holographic-teal) !important;
 }
 
-/* 7. Game Over Specifics */
 .game-over-container {
   display: flex;
   justify-content: center;
@@ -222,11 +279,12 @@ h2 {
 
 .button-group {
   display: flex;
-  gap: 15px;
+  gap: 20px;
   justify-content: center;
+  align-items: center;
+  margin-top: 30px;
 }
 
-/* 8. Lists & Info */
 ul {
   list-style: none;
   padding: 0;
@@ -244,14 +302,49 @@ li {
   padding-left: 15px;
 }
 
-/* 9. Animations */
+@media (max-width: 768px) {
+  body {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url("https://wallpapers.com/images/high/seaside-warriors-gazing-at-ocean-pj5uw43dqu9q79to.webp");
+    background-size: cover;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .card-container {
+    width: 150px;
+    height: 270px;
+  }
+
+  .rules-card, .game-over-screen {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+}
+
+@keyframes pulse-red {
+  50% { opacity: 0.7; }
+}
+
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-red {
+  50% { opacity: 0.7; }
 }
