@@ -41,12 +41,28 @@ const GamePage = ({ onQuit }) => {
 
   if (isGameOver) {
     return (
-      <div className="game-over-screen">
-        <h1>You Lose!</h1>
-        <p>Your Score: {score}</p>
-        <p>Best Score: {highScore}</p>
-        <button onClick={resetGame}>Restart</button>
-        <button onClick={onQuit}>Main Menu</button>
+      <div className="game-over-container">
+        <div className="game-over-screen">
+          <h1 className="critical-alert">You Lose!</h1>
+          <div className="result-stats">
+            <div className="stat-line">
+              <span>Current Score:</span>
+              <span className="stat-value">{score}</span>
+            </div>
+            <div className="stat-line">
+              <span>High Score:</span>
+              <span className="stat-value gold">{highScore}</span>
+            </div>
+          </div>
+          <div className="button-group">
+            <button className="retry-btn" onClick={resetGame}>
+              Retry
+            </button>
+            <button className="quit-btn" onClick={onQuit}>
+              Return to Home
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
