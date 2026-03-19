@@ -9,8 +9,8 @@ import Cartethyia from "./assets/img/resonators/Cartethyia_Card.webp";
 import Changli from "./assets/img/resonators/Changli_Card.webp";
 import Chisa from "./assets/img/resonators/Chisa_Card.webp";
 import Galbrena from "./assets/img/resonators/Galbrena_Card.webp";
+import Iuno from "./assets/img/resonators/Iuno_Card.webp";
 import Jinhsi from "./assets/img/resonators/Jinhsi_Card.webp";
-import Luno from "./assets/img/resonators/Iuno_Card.webp";
 import Lynae from "./assets/img/resonators/Lynae_Card.webp";
 import Mornye from "./assets/img/resonators/Mornye_Card.webp";
 import Phrolova from "./assets/img/resonators/Phrolova_Card.webp";
@@ -31,8 +31,8 @@ export const RESONATORS = [
   { id: 7, name: "Changli", src: Changli },
   { id: 8, name: "Chisa", src: Chisa },
   { id: 9, name: "Galbrena", src: Galbrena },
-  { id: 10, name: "Jinhsi", src: Jinhsi },
-  { id: 11, name: "Luno", src: Luno },
+  { id: 10, name: "Iuno", src: Iuno },
+  { id: 11, name: "Jinhsi", src: Jinhsi },
   { id: 12, name: "Lynae", src: Lynae },
   { id: 13, name: "Mornye", src: Mornye },
   { id: 14, name: "Phrolova", src: Phrolova },
