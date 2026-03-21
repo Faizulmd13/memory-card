@@ -17,7 +17,8 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--obsidian-black);
-  background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
     url("https://images.wallpapersden.com/image/download/epic-wuthering-waves-gaming_bmdpZ2eUmZqaraWkpJRnamtlrWZpaWU.jpg");
   background-size: cover;
   background-position: center;
@@ -38,7 +39,7 @@ body {
   box-sizing: border-box;
 }
 
-.rules-card, 
+.rules-card,
 .game-over-container {
   margin: auto 0;
 }
@@ -49,7 +50,9 @@ h1 {
   letter-spacing: 6px;
   line-height: 1.2;
   margin-bottom: 2rem;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(95, 255, 251, 0.2);
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(95, 255, 251, 0.2);
   text-align: center;
 }
 
@@ -70,7 +73,9 @@ h2 {
   padding: 40px;
   border-radius: 2px;
   max-width: 550px;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(95, 255, 251, 0.05);
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.9),
+    inset 0 0 20px rgba(95, 255, 251, 0.05);
 }
 
 .header {
@@ -158,7 +163,8 @@ h2 {
   transform: rotateY(180deg);
 }
 
-.card-front, .card-back {
+.card-front,
+.card-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -171,7 +177,8 @@ h2 {
   flex-direction: column;
 }
 
-.card-front img, .card-back img {
+.card-front img,
+.card-back img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -304,8 +311,9 @@ li {
 
 @media (max-width: 768px) {
   body {
-    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                url("https://wallpapers.com/images/high/seaside-warriors-gazing-at-ocean-pj5uw43dqu9q79to.webp");
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+      url("https://wallpapers.com/images/high/seaside-warriors-gazing-at-ocean-pj5uw43dqu9q79to.webp");
     background-size: cover;
   }
 
@@ -325,7 +333,9 @@ li {
     height: 270px;
   }
 
-  .rules-card, .game-over-screen {
+  .rules-card,
+  .game-over-screen {
+    opacity: 0.5;
     width: 90%;
     padding: 20px;
   }
@@ -337,14 +347,24 @@ li {
 }
 
 @keyframes pulse-red {
-  50% { opacity: 0.7; }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes pulse-red {
-  50% { opacity: 0.7; }
+  50% {
+    opacity: 0.7;
+  }
 }
